@@ -1,0 +1,14 @@
+{
+  "name": "t-0hmura",
+  "description": "A skill plugin that lets AI agents study reaction mechanisms of small molecules with computational chemistry, from conformer search and MLIP reaction paths to DFT transition states, Gibbs energies and electronic-structure analysis.",
+  "owner": {
+    "name": "Takuto Ohmura"
+  },
+  "plugins": [
+    {
+      "name": "small-molecule-mechanism",
+      "source": "./",
+      "description": "A skill plugin that lets AI agents study reaction mechanisms of small molecules with computational chemistry, from conformer search and MLIP reaction paths to DFT transition states, Gibbs energies and electronic-structure analysis."
+    }
+  ]
+}

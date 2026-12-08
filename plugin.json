@@ -1,0 +1,10 @@
+{
+  "name": "small-molecule-mechanism",
+  "version": "1.0.0",
+  "description": "Study reaction mechanisms of small molecules: CREST conformer search, MLIP paths and TS candidates with pdb2reaction, DFT in ORCA, Gaussian or pdb2reaction with SMD, Gibbs energy tables, and charge, bond-order, NBO and orbital analysis.",
+  "author": {
+    "name": "Takuto Ohmura"
+  },
+  "repository": "https://github.com/t-0hmura/small-molecule-mechanism",
+  "license": "Apache-2.0"
+}
