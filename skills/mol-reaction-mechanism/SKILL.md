@@ -1,5 +1,5 @@
 ---
-name: small-molecule-mechanism
+name: mol-reaction-mechanism
 description: "Computational study of reaction mechanisms of small molecules (organic molecules, organocatalysts, small complexes; no cluster cut): reaction coordinate and order hypotheses, CREST/xtb conformer search, MLIP paths and TS candidates with pdb2reaction, DFT geometries, frequencies and IRC in ORCA 6, Gaussian 16 or pdb2reaction -b dft, SMD single points, Gibbs energy tables, energy diagrams, and charge, bond-order, NBO, orbital, Fukui and distortion/interaction analysis. Bundled scripts write ORCA and Gaussian inputs, judge the outputs, project the TS imaginary mode onto the reacting bonds, and build free-energy tables. TRIGGER when writing ORCA or Gaussian inputs for a mechanism, judging an optimization, TS or IRC, checking that a TS imaginary mode moves the forming and breaking bonds, calling a step concerted, stepwise or asynchronous, or computing ΔG‡, selectivity or rate constants. SKIP for enzyme active-site cluster models and for writing job scripts."
 ---
 
@@ -57,7 +57,7 @@ If the project has not fixed these, ask the user before going on.
 The scripts use only the Python standard library. The commands in the references use `$S` for the scripts directory.
 
 ```bash
-S=/path/to/small-molecule-mechanism/scripts
+S=/path/to/mol-reaction-mechanism/scripts
 
 # 1. Write inputs (opt for R and P, ts for the TS; the same solvent at every step)
 python $S/qcinput.py orca opt r.xyz  -q 0 -m 1 --solvent toluene --nproc 8 --mem 16 --name r_opt

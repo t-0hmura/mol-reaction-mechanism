@@ -5,7 +5,7 @@ Choose one method below, then check the [Requirements](#requirements).
 ## skills CLI
 
 ```bash
-npx skills add t-0hmura/small-molecule-mechanism
+npx skills add t-0hmura/mol-reaction-mechanism
 ```
 
 Update:
@@ -17,7 +17,7 @@ npx skills update
 ## GitHub CLI
 
 ```bash
-gh skill install t-0hmura/small-molecule-mechanism small-molecule-mechanism
+gh skill install t-0hmura/mol-reaction-mechanism mol-reaction-mechanism
 ```
 
 Update:
@@ -29,35 +29,35 @@ gh skill update
 ## Claude Code plugin
 
 ```bash
-claude plugin marketplace add t-0hmura/small-molecule-mechanism
-claude plugin install small-molecule-mechanism@t-0hmura
+claude plugin marketplace add t-0hmura/mol-reaction-mechanism
+claude plugin install mol-reaction-mechanism@t-0hmura
 ```
 
 Update:
 
 ```bash
 claude plugin marketplace update t-0hmura
-claude plugin update small-molecule-mechanism@t-0hmura
+claude plugin update mol-reaction-mechanism@t-0hmura
 ```
 
 ## Codex plugin
 
 ```bash
-codex plugin marketplace add t-0hmura/small-molecule-mechanism
-codex plugin add small-molecule-mechanism@t-0hmura
+codex plugin marketplace add t-0hmura/mol-reaction-mechanism
+codex plugin add mol-reaction-mechanism@t-0hmura
 ```
 
 Update:
 
 ```bash
 codex plugin marketplace upgrade t-0hmura
-codex plugin add small-molecule-mechanism@t-0hmura
+codex plugin add mol-reaction-mechanism@t-0hmura
 ```
 
 ## Antigravity plugin
 
 ```bash
-agy plugin install https://github.com/t-0hmura/small-molecule-mechanism
+agy plugin install https://github.com/t-0hmura/mol-reaction-mechanism
 ```
 
 Update: Re-run the same command.
@@ -65,16 +65,16 @@ Update: Re-run the same command.
 ## Manual clone
 
 ```bash
-git clone https://github.com/t-0hmura/small-molecule-mechanism ~/small-molecule-mechanism
-mkdir -p ~/.claude/skills && ln -s ~/small-molecule-mechanism/skills/small-molecule-mechanism ~/.claude/skills/small-molecule-mechanism                  # Claude Code
-mkdir -p ~/.agents/skills && ln -s ~/small-molecule-mechanism/skills/small-molecule-mechanism ~/.agents/skills/small-molecule-mechanism                  # Codex
-mkdir -p ~/.gemini/config/skills && ln -s ~/small-molecule-mechanism/skills/small-molecule-mechanism ~/.gemini/config/skills/small-molecule-mechanism    # Antigravity
+git clone https://github.com/t-0hmura/mol-reaction-mechanism ~/mol-reaction-mechanism
+mkdir -p ~/.claude/skills && ln -s ~/mol-reaction-mechanism/skills/mol-reaction-mechanism ~/.claude/skills/mol-reaction-mechanism                  # Claude Code
+mkdir -p ~/.agents/skills && ln -s ~/mol-reaction-mechanism/skills/mol-reaction-mechanism ~/.agents/skills/mol-reaction-mechanism                  # Codex
+mkdir -p ~/.gemini/config/skills && ln -s ~/mol-reaction-mechanism/skills/mol-reaction-mechanism ~/.gemini/config/skills/mol-reaction-mechanism    # Antigravity
 ```
 
 Update:
 
 ```bash
-git -C ~/small-molecule-mechanism pull
+git -C ~/mol-reaction-mechanism pull
 ```
 
 ## Requirements

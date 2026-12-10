@@ -3,7 +3,7 @@
 The reaction coordinate is a mechanism hypothesis written out as the set of forming and breaking bonds. This page covers how to choose that set, how to turn it into a scan specification, and how to check that a TS belongs to the hypothesis. How scan stages work (concerted and stepwise stages, and which coordinates each stage must include) is in "Decide how to split the reaction" of [Tips for studying reaction mechanisms](https://t-0hmura.github.io/pdb2reaction/mechanism-tips.html#decide-how-to-split-the-reaction).
 
 ```bash
-S=/path/to/small-molecule-mechanism/scripts
+S=/path/to/mol-reaction-mechanism/scripts
 ```
 
 ## Where to start

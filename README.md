@@ -1,6 +1,6 @@
-# `small-molecule-mechanism` skill v1.0.0
+# `mol-reaction-mechanism` skill v1.0.0
 
-[![License](https://img.shields.io/github/license/t-0hmura/small-molecule-mechanism)](LICENSE)
+[![License](https://img.shields.io/github/license/t-0hmura/mol-reaction-mechanism)](LICENSE)
 
 This **skill** plugin lets **AI agents** study **reaction mechanisms of small molecules** (organic molecules, organocatalysts and small complexes) with computational chemistry. From a reaction and its proposed mechanisms, the agent finds the transition states (TSs) and reports Gibbs energy profiles and electronic-structure analyses.
 
@@ -8,13 +8,13 @@ The agent searches conformers with CREST, finds reaction paths and TS candidates
 
 ## Example
 
-> With the small-molecule-mechanism skill, find the TS of the aromatic Claisen rearrangement of allyl phenyl ether in toluene, and compute ΔG‡ and ΔG at 298.15 K.
+> With the mol-reaction-mechanism skill, find the TS of the aromatic Claisen rearrangement of allyl phenyl ether in toluene, and compute ΔG‡ and ΔG at 298.15 K.
 
 In the end-to-end test of the skill on this reaction, the agent found one concerted TS and obtained ΔG‡ = 39.30 kcal/mol and ΔG = 10.89 kcal/mol in Gaussian (39.41 and 11.00 kcal/mol in ORCA).
 
 ## Installation
 
-Ask your AI agent to "install the skill from https://github.com/t-0hmura/small-molecule-mechanism". You can install it in one of the ways in [this document](docs/install.md) that fits your environment.
+Ask your AI agent to "install the skill from https://github.com/t-0hmura/mol-reaction-mechanism". You can install it in one of the ways in [this document](docs/install.md) that fits your environment.
 
 ## Usage
 
@@ -33,7 +33,7 @@ Bundled Python scripts write the ORCA and Gaussian inputs, judge the outputs, pr
 
 ## Validation
 
-The whole workflow was run on the aromatic Claisen rearrangement, and the MLIP and DFT stages on 11 test reactions (16 systems of 7–48 atoms, including anions, radicals and Zn complexes). In the MLIP stage, a TS that passed the checks was found for 23 of 25 steps. In the DFT stage, 21 of 31 TS optimizations converged in Gaussian, and all 7 in ORCA. The results and the status of each procedure are in [coverage.md](skills/small-molecule-mechanism/references/coverage.md).
+The whole workflow was run on the aromatic Claisen rearrangement, and the MLIP and DFT stages on 11 test reactions (16 systems of 7–48 atoms, including anions, radicals and Zn complexes). In the MLIP stage, a TS that passed the checks was found for 23 of 25 steps. In the DFT stage, 21 of 31 TS optimizations converged in Gaussian, and all 7 in ORCA. The results and the status of each procedure are in [coverage.md](skills/mol-reaction-mechanism/references/coverage.md).
 
 ## Limitations
 
@@ -43,8 +43,8 @@ The whole workflow was run on the aromatic Claisen rearrangement, and the MLIP a
 
 ## License
 
-The `small-molecule-mechanism` skill is distributed under the Apache License 2.0. See `LICENSE` for details.
+The `mol-reaction-mechanism` skill is distributed under the Apache License 2.0. See `LICENSE` for details.
 
 ## Help
 
-If you have questions, bug reports or feature requests, please post them in [Issues](https://github.com/t-0hmura/small-molecule-mechanism/issues).
+If you have questions, bug reports or feature requests, please post them in [Issues](https://github.com/t-0hmura/mol-reaction-mechanism/issues).

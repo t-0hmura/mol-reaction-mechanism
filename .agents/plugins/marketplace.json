@@ -2,7 +2,7 @@
   "name": "t-0hmura",
   "plugins": [
     {
-      "name": "small-molecule-mechanism",
+      "name": "mol-reaction-mechanism",
       "source": {
         "source": "local",
         "path": "./"
