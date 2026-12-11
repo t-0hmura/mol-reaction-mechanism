@@ -6,9 +6,9 @@ The reaction coordinate is a mechanism hypothesis written out as the set of form
 S=/path/to/mol-reaction-mechanism/scripts
 ```
 
-## Starting point
+## First steps for choosing the reaction coordinate
 
-| Available information | Next step |
+| Available information | Action |
 |---|---|
 | Reactant and product structures | Map the atoms, then list the bond changes with `rxncoord.py bonds R.xyz P.xyz` ("Bond changes" below) |
 | Only a mechanism hypothesis (no product structure) | Give the hypothetical bonds with `--form` and `--break` |
@@ -45,7 +45,7 @@ When two or more bonds form or break, whether they change together (concerted) o
 2. When starting from a scan, run the `concerted` line (all bonds in one stage) and the `staged_N` lines (one bond per stage, one line per order) from `rxncoord.py bonds`, each hypothesis in its own output directory. If a reaction has more than six orders, keep the orders whose intermediates can be written as stable species (charges and valences balance; observed or trapped in experiments), and record why the others were dropped.
 3. Run all hypotheses from the same reactant conformer at the same level, and compare them by the highest TS measured from the common reactant.
 4. Count the steps by the TSs found, not by the number of `-s` stages. A concerted scan can split into two TSs, and a staged scan can merge into one.
-5. A scan also accepts `--refine-path`. When a stage with several bond changes gives only one TS, or a stage gives no segment, see "Failed stages" in [mlip.md](mlip.md).
+5. A scan also accepts `--refine-path`. When a stage with several bond changes gives only one TS, or a stage gives no segment, see "Fixes for failed stages" in [mlip.md](mlip.md).
 
 To choose which hypotheses go to DFT, follow "Choosing candidates for DFT" in [mlip.md](mlip.md). Record the dropped hypotheses as well: their bond changes, scan specification, result, and the reason for dropping them.
 
@@ -118,6 +118,6 @@ python $S/elec.py table irc_f_005_ana.out irc_f_010_ana.out irc_f_015_ana.out --
 
 The farther apart along the path the points where each bond order has changed halfway, the more asynchronous the reaction. If the energy keeps falling but passes a flat shoulder where only one bond change is complete, report a concerted reaction with two separated events, not a stepwise mechanism (an intermediate is only a confirmed minimum).
 
-## Validation
+## Checks performed
 
 `bonds`, `mode`, and `sync` were run on HCN ⇌ HNC with both ORCA and Gaussian outputs. For the reactant and product of the aromatic Claisen rearrangement, `bonds` agreed with `pdb2reaction bond-summary` (2026-12-04). The Sy formula reproduces A = 0.211 from the values in Table V of the original paper.

@@ -108,6 +108,6 @@ The standard input selects, in order: plot type (1) → electrostatic potential 
 
 Names accepted in `SMD(<name>)`: water, toluene, benzene, acetonitrile, methanol, ethanol, chloroform, dichloromethane, thf, dmso, dmf, acetone, diethylether, n-hexane, 1,4-dioxane (the same 15 as in Gaussian).
 
-## Untested features
+## Untested cases
 
 `%geom Scan` (bond scans) and `Constraints`, NEB-TS, counterpoise (ghost atoms), spin density cubes, heavy elements that need ECPs, open-shell transition metals, and `%pal` with 8 or more cores (the tests ran on 1 core). Run one input and read its output before relying on any of these.

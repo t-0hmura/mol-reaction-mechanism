@@ -108,6 +108,6 @@ Read `BSSE energy` and `complexation energy … (raw)` and `(corrected)` in the 
 
 Names accepted in `scrf=(smd,solvent=<name>)`: water, toluene, benzene, acetonitrile, methanol, ethanol, chloroform, dichloromethane, thf, dmso, dmf, acetone, diethylether, n-hexane, 1,4-dioxane.
 
-## Untested features
+## Untested cases
 
 `opt=modredundant` (bond scans and constraints), QST2 and QST3, NMR, counterpoise for complexes of three or more molecules, heavy elements that need ECPs, and open-shell transition metals. Run one input and read its output before relying on any of these.

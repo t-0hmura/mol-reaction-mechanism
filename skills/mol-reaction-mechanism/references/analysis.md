@@ -2,7 +2,7 @@
 
 Run the analysis on the R, TS, and P confirmed by DFT (and on IRC points if needed), at the geometry level (M06-2X/6-31G(d,p) in SMD by default). Only the three Fukui inputs use the single-point basis (6-311++G(d,p)), because they include an anion. Write inputs with `qcinput.py … analysis` and read outputs with `scripts/elec.py`. No external analysis program (Multiwfn, NBO 7) is used.
 
-## Analyses in each program
+## Analyses available in each program
 
 | Analysis | Gaussian 16 | ORCA 6.1.1 |
 |---|---|---|
@@ -67,6 +67,6 @@ Distortion = E(fragment at the TS geometry) − E(optimized fragment); interacti
 
 Running ORCA single points with `%loc LocMet IAOIBO end` at each IRC point prints `LOCALIZED MOLECULAR ORBITAL COMPOSITIONS`, which shows on which atoms each localized orbital sits (0.95 or more on one atom is a lone pair or core; 0.85 or more on two atoms together is a bond). An orbital that changes atoms along the IRC corresponds to one curly arrow. The `IAO PARTIAL CHARGES` printed in this section exclude the core; do not use them as charges.
 
-## Validation
+## Checks performed
 
 For HCN: in Gaussian, NPA, Hirshfeld, CM5, Wiberg, second-order perturbation energies, cubes (orbitals, density, electrostatic potential, spin density), and the three Fukui inputs; in ORCA, Hirshfeld, MBIS, CHELPG, Mayer, `%plots` cubes, the electrostatic potential from `orca_plot`, and IBO localization (2026-12-04). `distort` was run on outputs of both programs for the water dimer; the sum of distortion and interaction equaled the interaction energy measured from two separated water molecules.

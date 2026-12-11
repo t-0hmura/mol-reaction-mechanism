@@ -51,7 +51,7 @@ python $S/thermo.py states.tsv --temp 298.15 --conc 1 \
 
 quasi-RRHO switches the entropy of low-frequency vibrations smoothly to that of a free rotor (Grimme 2012; DOI 10.1002/chem.201200497). The enthalpy is left as is (as in ORCA). Imaginary modes are excluded from the sums. For the average moment of inertia of the free rotor, the value of the original paper (10⁻⁴⁴ kg m²) is used for both programs (ORCA itself uses a per-molecule average, so for molecules with low-frequency modes the printed ORCA value differs by about 10⁻⁵ hartree; the `check` column compares with a value recomputed in ORCA's own convention).
 
-### Validation
+### Checks performed
 
 For HCN, HNC, their TS, and the water dimer (lowest mode 20.6 cm⁻¹ in ORCA), the printed values of Gaussian (harmonic oscillator) and ORCA (quasi-RRHO) were reproduced within 5×10⁻⁷ hartree. Values at another temperature agreed with Gaussian's `temperature=353.15` and ORCA's `%freq Temp`.
 

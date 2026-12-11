@@ -33,7 +33,7 @@ When one reaction gives several segments, treat them as candidate steps of a ste
 - A run started from a TS candidate (TS-only mode) has no path ends, so `connectivity_validated` (point 1) is not recorded; rely on point 3. Of the two IRC ends, the one higher in energy is named the reactant.
 - A metal–ligand bond whose length lies near the bond threshold can appear and disappear in the list of bond changes. Read it apart from the bond changes of the intended step (in a carbonic anhydrase model, the Zn–O coordination switched at the TS of the attack on CO₂).
 
-## Failed stages
+## Fixes for failed stages
 
 Symptoms seen in the 11-reaction test ([coverage.md](coverage.md)) and the fixes that worked.
 
@@ -70,4 +70,4 @@ The backends and their models are described in [MLIP backends](https://t-0hmura.
 
 ## Solvent
 
-`--solvent <name>` adds an xTB solvation correction (the difference between solution and vacuum) to the MLIP energy. It is an approximation for narrowing candidates; the final values come from DFT with SMD. `--solvent-model anysolv` uses AnySolv instead ([setup](https://t-0hmura.github.io/pdb2reaction/backends.html#anysolv)). If xTB fails to converge, see the first row of "Failed stages" above. Do not report the solvent correction of the MLIP stage and the SMD of the DFT stage as the same calculation.
+`--solvent <name>` adds an xTB solvation correction (the difference between solution and vacuum) to the MLIP energy. It is an approximation for narrowing candidates; the final values come from DFT with SMD. `--solvent-model anysolv` uses AnySolv instead ([setup](https://t-0hmura.github.io/pdb2reaction/backends.html#anysolv)). If xTB fails to converge, see the first row of "Fixes for failed stages" above. Do not report the solvent correction of the MLIP stage and the SMD of the DFT stage as the same calculation.
