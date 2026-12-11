@@ -1,6 +1,6 @@
 # `mol-reaction-mechanism` skill v1.0.0
 
-[![License](https://img.shields.io/github/license/t-0hmura/mol-reaction-mechanism)](LICENSE)
+[![License](https://img.shields.io/github/license/t-0hmura/mol-reaction-mechanism)](LICENSE) [![Release](https://img.shields.io/github/v/release/t-0hmura/mol-reaction-mechanism)](https://github.com/t-0hmura/mol-reaction-mechanism/releases/latest)
 
 This **skill** plugin lets **AI agents** study **reaction mechanisms of small molecules** (organic molecules, organocatalysts and small complexes) with computational chemistry. From a reaction and its proposed mechanisms, the agent finds the transition states (TSs) and reports Gibbs energy profiles and electronic-structure analyses.
 
