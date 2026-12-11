@@ -83,7 +83,7 @@ For Gaussian, replace `orca` with `g16` (inputs are `.gjf`, outputs `.log`; extr
 
 ## Pass criteria
 
-| Stage | Passes when |
+| Stage | Pass criteria |
 |---|---|
 | Conformer search | `CREST terminated normally.`; the energy window and number kept are recorded |
 | MLIP | `scientific_status: success` and `connectivity_validated: true` in `summary.json`; the imaginary mode moves the reacting bonds |
@@ -96,7 +96,7 @@ For Gaussian, replace `orca` with `g16` (inputs are `.gjf`, outputs `.log`; extr
 
 If a small imaginary mode (tens of cm⁻¹) remains at a minimum, use a finer integration grid, or displace the structure along the mode and optimize again. Do not put a structure with a leftover imaginary mode into a table.
 
-A DFT TS optimization started from an MLIP TS often fails to converge (10 of 31 Gaussian runs in the 11-reaction test). How to tell whether it has left the TS region, when to stop it, and what to rerun with are in "When a TS optimization does not converge" and "Minima on a flat surface" in [gaussian.md](references/gaussian.md). A one-atom species (a Br atom, for example) has no vibrational frequencies, so skip the imaginary-mode check for it.
+A DFT TS optimization started from an MLIP TS often fails to converge (10 of 31 Gaussian runs in the 11-reaction test). How to tell whether it has left the TS region, when to stop it, and what to rerun with are in "Unconverged TS optimizations" and "Minima on a flat surface" in [gaussian.md](references/gaussian.md). A one-atom species (a Br atom, for example) has no vibrational frequencies, so skip the imaginary-mode check for it.
 
 ## Report
 

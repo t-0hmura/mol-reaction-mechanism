@@ -20,7 +20,7 @@ Ask your AI agent to "install the skill from https://github.com/t-0hmura/mol-rea
 
 Ask the agent to study a reaction, as in the example above. The agent asks about anything the request leaves open (charge, multiplicity, solvent, level of theory, conformer window), then works through the stages below and checks each result against the pass criteria.
 
-| Stage | What the agent does |
+| Stage | Agent's work |
 |---|---|
 | Reaction coordinate | Lists the forming and breaking bonds of each proposed mechanism and turns them into scan specifications |
 | Conformer search | Searches conformers of reactants, products, complexes and TSs with CREST and xtb |

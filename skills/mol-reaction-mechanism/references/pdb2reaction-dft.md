@@ -2,7 +2,7 @@
 
 A third option besides ORCA and Gaussian. With PySCF (CPU) or GPU4PySCF (GPU) as the calculator, the DFT stage runs through the same pdb2reaction commands as the MLIP stage (`tsopt`, `irc`, `opt`, `freq`, `dft`). The check used the inversion of NH3 (2026-12-06, pdb2reaction 0.8.0, PySCF 2.15.0, GPU4PySCF 1.9.1; 2 CPU threads and an RTX 5070 Ti).
 
-## What it can and cannot do
+## Scope and limits
 
 - DFT geometry optimization, TS optimization, and frequencies run on GPU. Analytic Hessians are available for meta-GGAs such as M06-2X and for SMD.
 - TS optimization uses RS-P-RFO as in the MLIP stage, and `--flatten` (removes extra imaginary modes) works too.
@@ -48,7 +48,7 @@ done
 
 ## Pass criteria
 
-| Stage | Passes when (`result.json`) |
+| Stage | Pass criteria (`result.json`) |
 |---|---|
 | TS | `optimization_status: converged`, `n_imaginary_modes: 1`, `saddle_validation: first_order`. View the imaginary mode in `*_trj.xyz` under `ts/vib/` |
 | IRC | Optimize `finished_first.xyz` and `finished_last.xyz` with `opt`, and compare their bonds with the reactant and product using `pdb2reaction bond-summary`. `rxncoord.py mode` reads only Gaussian and ORCA outputs, so judge the direction of the mode from the IRC ends |

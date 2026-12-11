@@ -36,7 +36,7 @@ The default is M06-2X/6-31G(d,p) for geometries and frequencies and 6-311++G(d,p
 - For the IRC, first try passing the `.chk` of the TS frequency run with `--chk` (the Hessian is not recomputed). `--points` is the number of points in each direction.
 - Add `recorrect=never` to the IRC. When a correction exceeds its threshold, the default Gaussian 16 integrator (HPC) repeats the corrector step up to 20 times (`ReCorrect=Yes`), and in the flat region after the reaction it can fail to converge and abort with `Maximum number of corrector steps exceded.` (an IRC of the aromatic Claisen rearrangement in SMD, at point 16 of the first direction; the second direction never started). `recorrect=never` does not repeat the corrector step. From the same TS, both directions reached minima and the run ended normally (28 min on 8 threads). An IRC with the `lqa` integrator (route `irc=(rcfc,maxpoints=60,stepsize=10,lqa)`) also ended normally, but one direction stopped at the 60-point limit, and it took 72 min.
 
-### When a TS optimization does not converge
+### Unconverged TS optimizations
 
 In the 11-reaction test, Gaussian TS optimizations started from MLIP TSs converged on the first run for 17 of 31 runs, after a rerun for 4, and not at all for 10 ([coverage.md](coverage.md)). They failed in two ways:
 
@@ -108,6 +108,6 @@ Read `BSSE energy` and `complexation energy … (raw)` and `(corrected)` in the 
 
 Names accepted in `scrf=(smd,solvent=<name>)`: water, toluene, benzene, acetonitrile, methanol, ethanol, chloroform, dichloromethane, thf, dmso, dmf, acetone, diethylether, n-hexane, 1,4-dioxane.
 
-## Not run
+## Untested features
 
 `opt=modredundant` (bond scans and constraints), QST2 and QST3, NMR, counterpoise for complexes of three or more molecules, heavy elements that need ECPs, and open-shell transition metals. Run one input and read its output before relying on any of these.

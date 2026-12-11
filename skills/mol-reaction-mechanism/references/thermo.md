@@ -10,7 +10,7 @@ G = E + Gcorr
 - Gcorr: the thermal correction to G (zero-point energy, thermal energy, and −TS) from a frequency run at the geometry level.
 - Solvation: the default is (c) below, with geometry optimization, frequencies, and single points all in SMD. Use (a) or (b) when the project has chosen them or to estimate how much the solvent treatment matters.
 
-| Scheme | What goes into E | Columns of STATES.tsv |
+| Scheme | Composition of E | Columns of STATES.tsv |
 |---|---|---|
 | (c) Optimize in solution (default) | E(SMD, higher level // geometry in solution); Gcorr also from frequencies in solution | `name  freq_smd.out  sp_smd.out` |
 | (a) Single point in solution + gas-phase thermal correction | E(SMD, higher level // gas-phase geometry) | `name  freq.out  sp_smd.out` |
@@ -51,7 +51,7 @@ python $S/thermo.py states.tsv --temp 298.15 --conc 1 \
 
 quasi-RRHO switches the entropy of low-frequency vibrations smoothly to that of a free rotor (Grimme 2012; DOI 10.1002/chem.201200497). The enthalpy is left as is (as in ORCA). Imaginary modes are excluded from the sums. For the average moment of inertia of the free rotor, the value of the original paper (10⁻⁴⁴ kg m²) is used for both programs (ORCA itself uses a per-molecule average, so for molecules with low-frequency modes the printed ORCA value differs by about 10⁻⁵ hartree; the `check` column compares with a value recomputed in ORCA's own convention).
 
-### What has been checked
+### Validation
 
 For HCN, HNC, their TS, and the water dimer (lowest mode 20.6 cm⁻¹ in ORCA), the printed values of Gaussian (harmonic oscillator) and ORCA (quasi-RRHO) were reproduced within 5×10⁻⁷ hartree. Values at another temperature agreed with Gaussian's `temperature=353.15` and ORCA's `%freq Temp`.
 
@@ -84,7 +84,7 @@ pdb2reaction energy-diagram -i "[0.0, 31.2, -15.4]" \
 
 When a conclusion (which mechanism is favored, a selectivity) rests on differences of a few kcal/mol, compare the following to get a range. The user decides which to compare.
 
-| What changes | How |
+| Changed factor | Method |
 |---|---|
 | Functional | Single points with another functional at the same geometries (`qcinput.py … sp --method <functional>`) |
 | Basis set | Change the single-point basis (`--sp-basis def2-TZVPP`, for example) |

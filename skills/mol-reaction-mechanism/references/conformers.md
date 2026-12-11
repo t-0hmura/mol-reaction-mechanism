@@ -56,6 +56,6 @@ The template holds the given atoms at the reference structure (`atoms:`, `force 
 
 A TS from a scan or Endpoint mode is not necessarily the lowest conformer. For the Claisen rearrangement of chorismate (dianion, in water), the scan gave a boat TS, and the search with the four atoms of the forming and breaking bonds held found the chair (five conformers; the chair TS is 2.6 kcal/mol below the scan TS in MLIP free energy). Take the barrier from the lowest reactant conformer and the lowest TS conformer.
 
-## What has been checked
+## Validation
 
 The search, the restrained search, and `-cregen` were run on n-butane (force field), and `-nci` on the HCN–water complex (GFN2-xTB, ALPB) (2026-12-04). For chorismate (24 atoms, dianion, ALPB water), 40 reactant conformers were optimized with the MLIP and run through frequencies, and five TS conformers through TS-only mode (2026-12-05).

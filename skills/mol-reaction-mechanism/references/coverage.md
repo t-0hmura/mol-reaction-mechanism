@@ -1,4 +1,4 @@
-# What has been run and checked
+# Test coverage
 
 For each procedure of this skill, including the reaction-coordinate procedures, this page shows whether its inputs have been run. The checks used small systems (HCN ⇌ HNC, water dimer, H₂, n-butane; 2026-12-04, ORCA 6.1.1, Gaussian 16 C.02, CREST 3.0.2, xtb 6.7.1). The input formats were checked with ωB97M-V, ωB97X-D, and def2 basis sets, and HCN ⇌ HNC was run in water at the default level (M06-2X/6-311++G(d,p)//M06-2X/6-31G(d,p), SMD). The whole workflow was run end to end on the aromatic Claisen rearrangement (2026-12-05; "End-to-end test" at the end).
 
@@ -6,7 +6,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 0 Preparation and reaction coordinate
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | The reaction (structures, charge, multiplicity, protonation states, stereochemistry) | Procedure only | SKILL.md, "Preparation" |
 | Experimental conditions and quantities to compare | Procedure only | SKILL.md, "Preparation" |
@@ -20,7 +20,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 1 Conformer search
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | Conformers of reactants, products, and intermediates | Checked (n-butane, force field; allyl phenyl ether, GFN2-xTB with ALPB) | [conformers.md](conformers.md) |
 | Complex search (`-nci`) | Checked (HCN and water). `xtb dock` aborts, so it is not used | conformers.md |
@@ -30,17 +30,17 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 2 MLIP (pdb2reaction)
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | Initial path, TS optimization, IRC, splitting into steps | The pdb2reaction documentation is the reference. Endpoint mode (`all … --tsopt --thermo`) checked on the aromatic Claisen; Scan-list mode (multistage, splitting with `--refine-path`) and TS-only mode checked on the 11-reaction test (below) | [mlip.md](mlip.md) |
 | Choosing candidates for DFT | Procedure only (the user decides the window) | mlip.md |
 | Checking the range of the MLIP | Procedure only | mlip.md |
 | Solvent in the MLIP stage (`--solvent`) | Checked (11-reaction test, water and n-hexane, including the fix for xTB failing to converge) | mlip.md |
-| Fixes when a stage does not come out | Checked (11-reaction test) | mlip.md |
+| Fixes for failed stages | Checked (11-reaction test) | mlip.md |
 
 ## 3 DFT
 
-| Procedure | ORCA | Gaussian | Where |
+| Procedure | ORCA | Gaussian | Location |
 |---|---|---|---|
 | Optimization and frequencies (minima) | Checked | Checked | [orca.md](orca.md), [gaussian.md](gaussian.md) |
 | TS optimization (Hessian first) | Checked (numerical and analytic) | Checked (`calcfc`, `rcfc`) | Same |
@@ -60,7 +60,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 4 Free energies, diagrams, and kinetics
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | Thermal corrections (zero-point energy, thermal correction, entropy) against the printed values of both programs | Checked (Gaussian: HCN, TS, HNC, water dimer; ORCA: the same four; within 5×10⁻⁷ hartree) | thermo.md |
 | quasi-RRHO, another temperature, 1 atm → 1 M, symmetry numbers | Checked | thermo.md |
@@ -74,7 +74,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 5 Electronic-structure analysis
 
-| Procedure | ORCA | Gaussian | Where |
+| Procedure | ORCA | Gaussian | Location |
 |---|---|---|---|
 | Hirshfeld charges | Checked | Checked (CM5 too) | [analysis.md](analysis.md) |
 | NPA charges, NBO (second-order perturbation energies) | Not available | Checked (HCN, water dimer) | analysis.md |
@@ -91,7 +91,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 3 DFT stage: pdb2reaction (`-b dft`)
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | TS optimization, IRC, optimization of both ends, frequencies, single points (M06-2X, SMD water, analytic Hessian) | Checked (NH3 inversion, CPU and GPU; imaginary frequency and barrier agree with Gaussian and ORCA) | [pdb2reaction-dft.md](pdb2reaction-dft.md) |
 | Free energy (the `thermochemistry` of `freq` plus the single point) | Checked (reading the keys) | pdb2reaction-dft.md |
@@ -99,7 +99,7 @@ Status: **checked** means the inputs were run and the scripts read the outputs. 
 
 ## 6 Records and report
 
-| Procedure | Status | Where |
+| Procedure | Status | Location |
 |---|---|---|
 | Energy table (`thermo.py -o`) | Checked | thermo.md |
 | Figures (structures, orbitals, mechanism scheme) | — | SKILL.md, "Report" |
@@ -118,7 +118,7 @@ Scan-list mode and TS-only mode were run on 11 test reactions (16 systems of 7�
 
 The 30 TSs that passed the MLIP stage (one duplicate removed) and the BezA step with no MLIP TS were run in Gaussian at the default level (M06-2X/6-311++G(d,p)//M06-2X/6-31G(d,p), SMD; for the carbonic anhydrase model, M06 with SDD on Zn), and three reactions (SET7/9, chorismate mutase, aldol condensation) in ORCA as well (2026-12-05 to 2026-12-08, CPU, 8 threads per run). The minima were the 32 separated reactants used as the reference for barriers, 12 reactant conformers of chorismate, and 3 for the ligand exchange.
 
-- TS optimization: of 31 Gaussian runs, 17 converged on the first run, 4 after a rerun, and 10 did not converge ("When a TS optimization does not converge" in [gaussian.md](gaussian.md)). Of 7 ORCA runs, 5 converged on the first run and 2 after a rerun.
+- TS optimization: of 31 Gaussian runs, 17 converged on the first run, 4 after a rerun, and 10 did not converge ("Unconverged TS optimizations" in [gaussian.md](gaussian.md)). Of 7 ORCA runs, 5 converged on the first run and 2 after a rerun.
 - All pass criteria were met by 15 Gaussian runs and 5 ORCA runs. Of the converged TSs, 8 (6 Gaussian, 2 ORCA) had IRC ends that connected states other than the MLIP ends (HheC, chymotrypsin, and aldol condensation in the table below).
 - ΔG‡ (from the reactant-side IRC end) differed between the two programs by 0.2–1.3 kcal/mol (SET7/9, chorismate, steps 1, 2, and 5 of the aldol condensation).
 - Of the minima, 30 of the 32 separated reactants and all 12 chorismate conformers converged. Four of the six minima of Zn complexes did not converge on a flat surface ("Minima on a flat surface" in [gaussian.md](gaussian.md)).
